@@ -1,0 +1,1961 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>今天送TA一束什么花 · 30种法式花语投射测试</title>
+  <style>
+    :root {
+      --bg: #FAF8F5;
+      --paper: #FFFDF9;
+      --paper-alt: #F3EFE7;
+      --sage: #5F7A61;
+      --sage-light: #E8EFE8;
+      --sage-dark: #465C48;
+      --brick: #A65D57;
+      --brick-light: #F6EAE8;
+      --ink: #342E2A;
+      --ink-muted: #786F68;
+      --border: #E5DDD2;
+      --shadow: 0 10px 30px rgba(70, 56, 44, 0.06);
+      --serif: "Songti SC", "Noto Serif SC", "STSong", "Source Han Serif SC", Georgia, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        radial-gradient(rgba(166, 93, 87, 0.03) 1px, transparent 0),
+        radial-gradient(rgba(95, 122, 97, 0.035) 1px, transparent 0);
+      background-size: 28px 28px, 19px 19px;
+      background-position: 0 0, 9px 11px;
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 520px;
+      margin: 0 auto;
+      min-height: 100vh;
+      padding: 16px 16px 36px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 4px 12px;
+      border-bottom: 1px dashed var(--border);
+      margin-bottom: 18px;
+    }
+
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--serif);
+      font-size: 14px;
+      letter-spacing: 0.08em;
+      color: var(--sage-dark);
+      font-weight: 600;
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--brick);
+      display: inline-block;
+    }
+
+    .top-tag {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: var(--ink-muted);
+      border: 1px solid var(--border);
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--paper);
+    }
+
+    .screen {
+      display: none;
+      animation: fadeSlide 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .journal-card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 26px 20px;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+
+    .journal-card::after {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 1px dashed rgba(95, 122, 97, 0.16);
+      border-radius: 13px;
+      pointer-events: none;
+    }
+
+    .cover-emblem {
+      width: 132px;
+      height: 132px;
+      margin: 4px auto 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle, var(--sage-light) 0%, rgba(250, 248, 245, 0) 72%);
+      border-radius: 50%;
+    }
+
+    .cover-kicker {
+      text-align: center;
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      color: var(--brick);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .cover-title {
+      font-family: var(--serif);
+      font-size: 26px;
+      line-height: 1.35;
+      text-align: center;
+      color: var(--ink);
+      margin: 0 0 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .cover-desc {
+      font-size: 14.5px;
+      color: var(--ink-muted);
+      text-align: center;
+      margin: 0 auto 20px;
+      max-width: 340px;
+    }
+
+    .cover-notes {
+      background: var(--paper-alt);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 22px;
+      border-left: 3px solid var(--sage);
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .cover-notes-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 4px 0;
+    }
+
+    .btn-primary {
+      width: 100%;
+      border: none;
+      border-radius: 999px;
+      background: var(--sage);
+      color: #FFFFFF;
+      font-family: var(--serif);
+      font-size: 16px;
+      letter-spacing: 0.08em;
+      padding: 15px 20px;
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 6px 18px rgba(95, 122, 97, 0.25);
+      position: relative;
+      z-index: 2;
+    }
+
+    .btn-primary:hover {
+      background: var(--sage-dark);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.985);
+    }
+
+    .btn-brick {
+      background: var(--brick);
+      box-shadow: 0 6px 18px rgba(166, 93, 87, 0.24);
+    }
+
+    .btn-brick:hover {
+      background: #914E49;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--ink-muted);
+      border-radius: 999px;
+      padding: 11px 18px;
+      font-size: 13.5px;
+      cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease;
+      position: relative;
+      z-index: 2;
+    }
+
+    .btn-ghost:hover {
+      background: var(--paper-alt);
+      color: var(--ink);
+    }
+
+    .progress-wrap {
+      margin-bottom: 18px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 8px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    .progress-count {
+      font-family: var(--serif);
+      color: var(--brick);
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .progress-track {
+      height: 6px;
+      background: var(--paper-alt);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--sage) 0%, var(--brick) 100%);
+      border-radius: 999px;
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .question-num {
+      display: inline-block;
+      font-family: var(--serif);
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      color: var(--sage-dark);
+      background: var(--sage-light);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .question-text {
+      font-family: var(--serif);
+      font-size: 19px;
+      line-height: 1.5;
+      color: var(--ink);
+      margin: 0 0 18px;
+      font-weight: 600;
+      position: relative;
+      z-index: 2;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 13px;
+      padding: 13px 15px;
+      font-size: 14.5px;
+      line-height: 1.5;
+      color: var(--ink);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      transition: all 0.18s ease;
+    }
+
+    .option-btn:hover {
+      border-color: var(--sage);
+      background: #F4F7F4;
+    }
+
+    .option-btn.selected {
+      border-color: var(--brick);
+      background: var(--brick-light);
+      color: var(--ink);
+      transform: scale(0.99);
+    }
+
+    .option-letter {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--paper);
+      color: var(--sage-dark);
+      font-family: var(--serif);
+      font-size: 12.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+
+    .option-btn.selected .option-letter {
+      background: var(--brick);
+      border-color: var(--brick);
+      color: #FFFFFF;
+    }
+
+    .quiz-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      position: relative;
+      z-index: 2;
+    }
+
+    .quiz-hint {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .result-card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px 20px 22px;
+      box-shadow: var(--shadow);
+      position: relative;
+      text-align: center;
+    }
+
+    .result-card::after {
+      content: "";
+      position: absolute;
+      inset: 7px;
+      border: 1px dashed rgba(166, 93, 87, 0.2);
+      border-radius: 14px;
+      pointer-events: none;
+    }
+
+    .stamp-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--brick);
+      color: var(--brick);
+      background: var(--brick-light);
+      border-radius: 999px;
+      padding: 4px 13px;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      font-weight: 600;
+      margin-bottom: 10px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .illustration-stage {
+      width: 196px;
+      height: 196px;
+      margin: 4px auto 12px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 50% 45%, #FFFFFF 0%, var(--bg) 68%, var(--sage-light) 100%);
+      border: 1px solid rgba(95, 122, 97, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .illustration-stage svg {
+      width: 164px;
+      height: 164px;
+      overflow: visible;
+    }
+
+    .flower-name {
+      font-family: var(--serif);
+      font-size: 25px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 2px 0 6px;
+      letter-spacing: 0.04em;
+      position: relative;
+      z-index: 2;
+    }
+
+    .match-pill {
+      display: inline-block;
+      font-family: var(--serif);
+      font-size: 14px;
+      color: var(--sage-dark);
+      background: var(--sage-light);
+      padding: 3px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+      font-weight: 600;
+      position: relative;
+      z-index: 2;
+    }
+
+    .flower-meaning-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 16px 15px;
+      text-align: left;
+      margin-bottom: 14px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .meaning-label {
+      font-size: 11.5px;
+      letter-spacing: 0.12em;
+      color: var(--sage-dark);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .meaning-line {
+      font-family: var(--serif);
+      font-size: 16px;
+      color: var(--brick);
+      font-weight: 600;
+      margin: 0 0 10px;
+    }
+
+    .feeling-line {
+      font-size: 14px;
+      color: var(--ink);
+      margin: 0;
+      line-height: 1.7;
+    }
+
+    .card-quote-box {
+      background: var(--paper-alt);
+      border-radius: 14px;
+      padding: 14px 16px;
+      text-align: left;
+      margin-bottom: 16px;
+      border-left: 3px solid var(--brick);
+      position: relative;
+      z-index: 2;
+    }
+
+    .quote-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .quote-label {
+      font-size: 11.5px;
+      letter-spacing: 0.1em;
+      color: var(--brick);
+      font-weight: 700;
+    }
+
+    .copy-mini-btn {
+      border: 1px solid var(--border);
+      background: var(--paper);
+      color: var(--ink-muted);
+      font-size: 11.5px;
+      padding: 2px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .copy-mini-btn:hover {
+      color: var(--ink);
+      border-color: var(--sage);
+    }
+
+    .quote-text {
+      font-family: var(--serif);
+      font-size: 14.5px;
+      color: var(--ink);
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    .runner-up-pill {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      margin-bottom: 20px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .runner-up-pill strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .result-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(40, 32, 26, 0.65);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      background: var(--paper);
+      border-radius: 18px;
+      max-width: 400px;
+      width: 100%;
+      padding: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+      text-align: center;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .modal-title {
+      font-family: var(--serif);
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0 0 4px;
+    }
+
+    .modal-sub {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin: 0 0 12px;
+    }
+
+    .poster-preview-img {
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      display: block;
+      margin-bottom: 14px;
+    }
+
+    .modal-btns {
+      display: flex;
+      gap: 10px;
+    }
+
+    .modal-btns > * {
+      flex: 1;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(52, 46, 42, 0.92);
+      color: #FFFFFF;
+      font-size: 13px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 200;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand-mark">
+        <span class="brand-dot"></span>
+        <span>ATELIER FLORA · 花店手账</span>
+      </div>
+      <span class="top-tag">30种花材 · 22题</span>
+    </header>
+
+    <!-- 1. Cover Screen -->
+    <section id="screen-cover" class="screen active">
+      <div class="journal-card">
+        <div class="cover-emblem" id="cover-emblem"></div>
+        <div class="cover-kicker">Botanical Gift Test</div>
+        <h1 class="cover-title">今天送TA一束什么花</h1>
+        <p class="cover-desc">
+          闭上眼，在心里默念那个你想送花的人。凭第一直觉完成 22 道氛围与意象投射，从 30 种花材中找到最衬TA气质的那一束花。
+        </p>
+        <div class="cover-notes">
+          <div class="cover-notes-row">🌿 <span>无需对方作答，6维气质坐标精准匹配</span></div>
+          <div class="cover-notes-row">🎨 <span>扩充至 30 种小众高级花材与独立简笔画插画</span></div>
+          <div class="cover-notes-row">✉️ <span>附赠可抄写贺卡短句与法式花语明信片</span></div>
+        </div>
+        <button id="btn-start" class="btn-primary">开始挑选这束花</button>
+      </div>
+    </section>
+
+    <!-- 2. Quiz Screen -->
+    <section id="screen-quiz" class="screen">
+      <div class="journal-card">
+        <div class="progress-wrap">
+          <div class="progress-meta">
+            <span>想着TA的气质作答</span>
+            <span class="progress-count" id="progress-text">1 / 22</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+
+        <span class="question-num" id="question-num">QUESTION 01</span>
+        <h2 class="question-text" id="question-text"></h2>
+        <div class="options-list" id="options-list"></div>
+
+        <div class="quiz-footer">
+          <button id="btn-prev" class="btn-ghost" type="button">← 上一题</button>
+          <span class="quiz-hint">轻触选项自动进入下一题</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Result Screen -->
+    <section id="screen-result" class="screen">
+      <div class="result-card">
+        <div class="stamp-badge">✦ 今日花束处方</div>
+        <div class="illustration-stage" id="result-svg-wrap"></div>
+        <h2 class="flower-name" id="result-name"></h2>
+        <div class="match-pill" id="result-match"></div>
+
+        <div class="flower-meaning-box">
+          <div class="meaning-label">花语与气质解读</div>
+          <p class="meaning-line" id="result-meaning"></p>
+          <p class="feeling-line" id="result-feeling"></p>
+        </div>
+
+        <div class="card-quote-box">
+          <div class="quote-header">
+            <span class="quote-label">贺卡手写短句</span>
+            <button id="btn-copy-quote" class="copy-mini-btn" type="button">复制短句</button>
+          </div>
+          <p class="quote-text" id="result-quote"></p>
+        </div>
+
+        <div class="runner-up-pill" id="result-runner-ups"></div>
+
+        <div class="result-actions">
+          <button id="btn-poster" class="btn-primary btn-brick" type="button">生成花语明信片海报</button>
+          <button id="btn-restart" class="btn-ghost" type="button">换个人再测一次</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Postcard Modal -->
+  <div id="poster-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <h3 class="modal-title">花语明信片已生成</h3>
+      <p class="modal-sub">手机端可长按下方图片保存，或点击下载按钮</p>
+      <img id="poster-img" class="poster-preview-img" alt="花语明信片海报" />
+      <div class="modal-btns">
+        <button id="btn-download-poster" class="btn-primary" type="button">保存图片</button>
+        <button id="btn-close-modal" class="btn-ghost" type="button">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    // 30种精选花材库 + 6维气质坐标 [p:热烈, c:清冷, v:复古, m:神秘, s:软糯, r:小众] + 纯内联简笔画 SVG
+    const FLOWERS = {
+      F1: {
+        id: "F1", name: "卡罗拉红玫瑰", en: "CAROLA RED ROSE",
+        meaning: "热烈的爱与毫无保留的偏爱",
+        feeling: "像冬夜壁炉里跃动的火光，坦荡、灼热、不需要任何掩饰的深情。",
+        quote: "「世界喧嚣，但我对你的偏爱永远坦荡且炽热。」",
+        profile: { p: 9.5, c: 1.5, v: 2.5, m: 3.0, s: 3.0, r: 2.0 },
+        svg: `<svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M90 105 C89 128 87 148 90 165" stroke="#5F7A61" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M89 132 C72 128 60 118 57 109 C68 107 80 116 89 132 Z" fill="#D9E5D8" stroke="#5F7A61" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M89 144 C106 138 119 128 122 118 C110 117 98 127 89 144 Z" fill="#C7D9C6" stroke="#5F7A61" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M77 103 L90 112 L103 103" stroke="#5F7A61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M90 106 C58 106 46 80 56 58 C65 44 80 48 90 54 C100 48 115 44 124 58 C134 80 122 106 90 106 Z" fill="#F2CFCB" stroke="#7E3B36" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M64 68 C58 84 68 101 90 103 C112 101 122 84 116 68" fill="#D97A73" stroke="#7E3B36" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M68 62 C68 44 82 36 90 36 C98 36 112 44 112 62 C112 78 102 88 90 88 C78 88 68 78 68 62 Z" fill="#BD5750" stroke="#7E3B36" stroke-width="2.5"/>
+          <path d="M75 60 C78 48 95 45 102 55 C107 63 100 74 90 74 C82 74 78 66 83 60 C87 55 94 57 94 62 C94 65 90 66 88 64" stroke="#FFF4F2" stroke-width="2.3" stroke-linecap="round"/>
+        </svg>`
+      },
+      F2: {
+        id: "F2", name: "碎冰蓝玫瑰", en: "ICE BLUE ROSE",
+        meaning: "送给你的爱是星辰大海，独一无二的心动",
+        feeling: "清冷干净又带着一点梦幻渐变，像把整片蓝色冰川和银河揉进了花瓣里。",
+        quote: "「星辰大海太远，先送你一片独一无二的蓝。」",
+        profile: { p: 4.5, c: 9.0, v: 2.0, m: 5.5, s: 4.0, r: 8.5 },
+        svg: `<svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="iceGrad" x1="90" y1="35" x2="90" y2="108" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#8BC4EA"/><stop offset="55%" stop-color="#D7EEFB"/><stop offset="100%" stop-color="#FFFFFF"/></linearGradient></defs>
+          <path d="M90 105 C91 128 89 148 90 165" stroke="#5F7A61" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M89 135 C71 131 61 121 59 112 C70 111 81 120 89 135 Z" fill="#DDE8E1" stroke="#5F7A61" stroke-width="2.3" stroke-linejoin="round"/>
+          <path d="M90 146 C107 141 118 131 121 121 C110 121 98 130 90 146 Z" fill="#CEDFD4" stroke="#5F7A61" stroke-width="2.3" stroke-linejoin="round"/>
+          <path d="M55 72 C50 56 62 42 76 47 C82 37 98 37 104 47 C118 42 130 56 125 72 C128 91 112 106 90 106 C68 106 52 91 55 72 Z" fill="url(#iceGrad)" stroke="#4E7B9E" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M67 66 C69 51 82 44 90 44 C98 44 111 51 113 66 C113 82 103 91 90 91 C77 91 67 82 67 66 Z" fill="#CBE7F8" stroke="#4E7B9E" stroke-width="2.2"/>
+          <path d="M77 62 C80 52 94 50 100 58 C104 65 98 75 90 75 C83 75 80 68 85 62 C88 59 93 61 92 65" stroke="#4E7B9E" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M46 46 L48 52 L54 54 L48 56 L46 62 L44 56 L38 54 L44 52 Z" fill="#8BC4EA" stroke="#4E7B9E" stroke-width="1.2"/>
+          <path d="M134 40 L135.5 44.5 L140 46 L135.5 47.5 L134 52 L132.5 47.5 L128 46 L132.5 44.5 Z" fill="#8BC4EA" stroke="#4E7B9E" stroke-width="1.2"/>
+        </svg>`
+      },
+      F3: {
+        id: "F3", name: "紫色郁金香", en: "PURPLE TULIP",
+        meaning: "无尽的爱、高贵的至爱与隐秘的心动",
+        feeling: "优雅微醺、带着一点神秘电影感，克制却又令人无法移开视线。",
+        quote: "「有些心动藏不住，只好借这抹暮色替我说。」",
+        profile: { p: 5.5, c: 5.0, v: 5.5, m: 9.5, s: 3.0, r: 7.0 },
+        svg: `<svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M90 102 C89 125 91 146 90 165" stroke="#5F7A61" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M89 162 C66 146 58 118 65 92 C73 114 78 136 89 156 Z" fill="#D5E3D3" stroke="#5F7A61" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M91 162 C112 145 121 119 114 96 C106 116 101 137 91 156 Z" fill="#C4D8C3" stroke="#5F7A61" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M74 44 C82 31 98 31 106 44 C112 58 108 86 90 96 C72 86 68 58 74 44 Z" fill="#9D7BB5" stroke="#593E6E" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M64 49 C64 38 74 38 82 49 C90 61 92 88 90 103 C68 101 59 77 64 49 Z" fill="#CBB4DC" stroke="#593E6E" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M116 49 C116 38 106 38 98 49 C90 61 88 88 90 103 C112 101 121 77 116 49 Z" fill="#B596CC" stroke="#593E6E" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M75 62 C76 74 81 84 87 91" stroke="#FFF9FF" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+        </svg>`
+      },
+      F4: {
+        id: "F4", name: "卡布奇诺玫瑰", en: "CAPPUCCINO ROSE",
+        meaning: "不落俗套的偏爱，温柔且高级的复古浪漫",
+        feeling: "像加了肉桂的焦糖拿铁，带一点摩卡棕的做旧质感，耐看、沉稳又独具一格。",
+        quote: "「不落俗套的偏爱，只给独一无二的你。」",
+        profile: { p: 4.5, c: 5.0, v: 9.5, m: 5.5, s: 2.5, r: 8.5 },
+        svg: `<svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M90 106 C89 128 91 148 90 165" stroke="#5F7A61" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M89 133 C73 128 63 118 61 110 C71 108 82 118 89 133 Z" fill="#DCE5D7" stroke="#5F7A61" stroke-width="2.3" stroke-linejoin="round"/>
+          <path d="M90 144 C106 139 116 129 119 120 C108 119 97 128 90 144 Z" fill="#CAD9C6" stroke="#5F7A61" stroke-width="2.3" stroke-linejoin="round"/>
+          <path d="M56 71 C51 54 66 40 81 45 C89 35 103 36 109 47 C124 44 134 60 125 76 C126 95 109 107 90 107 C70 107 54 93 56 71 Z" fill="#E6CEC0" stroke="#755240" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M67 68 C67 52 79 44 91 45 C104 45 114 55 113 70 C112 85 102 93 90 93 C77 93 67 84 67 68 Z" fill="#CCA38E" stroke="#755240" stroke-width="2.3"/>
+          <path d="M77 65 C79 55 94 53 100 61 C104 68 98 78 90 78 C83 78 80 71 85 65 C88 62 93 64 92 68" stroke="#FAF2EC" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>`
+      },
+      F5: {
+        id: "F5", name: "白色马蹄莲", en: "WHITE CALLA LILY",
+        meaning: "圣洁虔诚、落落大方的优雅与纯粹知己",
+        feeling: "极简修长、自带高级感，像穿着白衬衫迎着晨光走来的干净灵魂。",
+        quote: "「山河远阔，很庆幸能与这样干净优雅的你并肩。」",
+        profile: { p: 3.0, c: 9.0, v: 4.5, m: 4.0, s: 1.5, r: 7.5 },
+        svg: `<svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M91 104 C91 128 89 148 90 165" stroke="#5F7A61" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M90 162 C68 144 64 114 72 95 C77 117 82 138 90 156 Z" fill="#DCE8DB" stroke="#5F7A61" stroke-width="2.3" stroke-linejoin="round"/>
+          <path d="M90 107 C68 103 60 80 68 58 C74 42 84 30 91 28 C94 42 103 44 113 52 C123 61 121 86 105 99 C99 104 94 106 90 107 Z" fill="#FFFFFF" stroke="#5F7A61" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M77 64 C84 52 98 48 109 55" stroke="#D5CEC3" stroke-width="2" stroke-linecap="round"/>
+          <path d="M89 83 C88 69 89 58 91 49" stroke="#E2B857" stroke-width="5.2" stroke-linecap="round"/>
+        </svg>`
+      },
+      F6: {
+        id: "F6", name: "香槟洋牡丹", en: "CHAMPAGNE RANUNCULUS",
+        meaning: "受到欢迎、迷人魅力与温柔沉溺",
+        feeling: "花瓣层层叠叠像芭蕾舞裙一样蓬松软糯，是让人一眼心软的甜美与治愈。",
+        quote: "「想把全世界的温柔与甜，都折进这束花里送给你。」",
+        profile: { p: 5.0, c: 2.0, v: 3.5, m: 2.0, s: 9.5, r: 4.5 },
+        svg: `<svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M90 108 C89 129 91 148 90 165" stroke="#5F7A61" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M89 135 C72 130 62 120 60 111 C71 110 81 119 89 135 Z" fill="#DDE8DB" stroke="#5F7A61" stroke-width="2.3" stroke-linejoin="round"/>
+          <path d="M90 146 C106 141 116 131 119 122 C108 121 98 130 90 146 Z" fill="#CCE0CA" stroke="#5F7A61" stroke-width="2.3" stroke-linejoin="round"/>
+          <circle cx="90" cy="70" r="36" fill="#FCECE6" stroke="#B6766A" stroke-width="2.4"/>
+          <circle cx="90" cy="69" r="28" fill="#F7D5CB" stroke="#B6766A" stroke-width="2"/>
+          <circle cx="90" cy="68" r="20" fill="#F0BEB0" stroke="#B6766A" stroke-width="1.9"/>
+          <circle cx="90" cy="67" r="12" fill="#E6A494" stroke="#B6766A" stroke-width="1.8"/>
+          <path d="M85 66 C87 61 93 61 95 66 C96 70 91 73 88 70" stroke="#FFF9F7" stroke-width="2" stroke-linecap="round"/>
+        </svg>`
+      },
+      F7: {
+        id: "F7", name: "落日珊瑚芍药", en: "CORAL SUNSET PEONY",
+        meaning: "情有所钟、难舍难分与盛大灿烂的欢喜",
+        feeling: "会随着时间从深珊瑚色慢慢变成温柔奶橘，像一场永不落幕的海上落日。",
+        quote: "「祝你拥有像海上落日一样，盛大而灿烂的欢喜。」",
+        profile: { p: 8.0, c: 2.0, v: 5.0, m: 2.5, s: 7.0, r: 6.5 },
+        svg: `<svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="sunsetGrad" x1="90" y1="36" x2="90" y2="106" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#E77B63"/><stop offset="65%" stop-color="#F5AD8A"/><stop offset="100%" stop-color="#FBE1C5"/></linearGradient></defs>
+          <path d="M90 106 C89 128 91 148 90 165" stroke="#5F7A61" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M89 135 C72 130 61 120 59 111 C71 110 81 119 89 135 Z" fill="#DDE8DB" stroke="#5F7A61" stroke-width="2.3" stroke-linejoin="round"/>
+          <path d="M90 146 C106 141 117 131 120 122 C108 121 98 130 90 146 Z" fill="#CCE0CA" stroke="#5F7A61" stroke-width="2.3" stroke-linejoin="round"/>
+          <path d="M52 74 C45 55 61 40 77 45 C84 32 98 32 104 45 C120 40 135 55 128 74 C128 95 110 106 90 106 C70 106 52 95 52 74 Z" fill="url(#sunsetGrad)" stroke="#9C4D3B" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M64 70 C65 55 78 48 90 50 C102 48 115 55 116 70 C115 84 104 92 90 92 C76 92 65 84 64 70 Z" fill="#F29479" stroke="#9C4D3B" stroke-width="2"/>
+          <circle cx="90" cy="68" r="9" fill="#F7C957" stroke="#9C4D3B" stroke-width="1.8"/>
+        </svg>`
+      },
+      F8: {
+        id: "F8", name: "向日葵（配洋甘菊）", en: "SUNFLOWER & CHAMOMILE",
+        meaning: "沉默却坚定的守望，我的眼里只有你",
+        feeling: "像十点钟晴空万里的太阳，哪怕外面风再大，只要看到它烦恼就会被晒干。",
+        quote: "「愿你永远向阳而生，哪怕风再大，我也会一直站在你身旁。」",
+        profile: { p: 7.5, c: 1.0, v: 1.5, m: 0.5, s: 6.0, r: 1.5 },
+        svg: `<svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M88 96 C88 122 87 146 88 165" stroke="#5F7A61" stroke-width="3.4" stroke-linecap="round"/>
+          <path d="M88 134 C69 129 58 118 56 108 C69 107 80 117 88 134 Z" fill="#D5E4D3" stroke="#5F7A61" stroke-width="2.3" stroke-linejoin="round"/>
+          <path d="M88 144 C107 136 121 121 128 106" stroke="#5F7A61" stroke-width="2.4" stroke-linecap="round"/>
+          <g transform="translate(128,104)">
+            <circle cx="0" cy="-9" r="4.5" fill="#FFFFFF" stroke="#5F7A61" stroke-width="1.6"/>
+            <circle cx="8" cy="-4" r="4.5" fill="#FFFFFF" stroke="#5F7A61" stroke-width="1.6"/>
+            <circle cx="6" cy="6" r="4.5" fill="#FFFFFF" stroke="#5F7A61" stroke-width="1.6"/>
+            <circle cx="-6" cy="6" r="4.5" fill="#FFFFFF" stroke="#5F7A61" stroke-width="1.6"/>
+            <circle cx="-8" cy="-4" r="4.5" fill="#FFFFFF" stroke="#5F7A61" stroke-width="1.6"/>
+            <circle cx="0" cy="0" r="5" fill="#F4C144" stroke="#8C6229" stroke-width="1.6"/>
+          </g>
+          <g transform="translate(88,68)">
+            <ellipse cx="0" cy="-31" rx="7" ry="13" fill="#F8CE46" stroke="#8C6229" stroke-width="2"/>
+            <ellipse cx="0" cy="31" rx="7" ry="13" fill="#F8CE46" stroke="#8C6229" stroke-width="2"/>
+            <ellipse cx="-31" cy="0" rx="13" ry="7" fill="#F8CE46" stroke="#8C6229" stroke-width="2"/>
+            <ellipse cx="31" cy="0" rx="13" ry="7" fill="#F8CE46" stroke="#8C6229" stroke-width="2"/>
+            <ellipse cx="-22" cy="-22" rx="7" ry="13" transform="rotate(-45 -22 -22)" fill="#F5BC38" stroke="#8C6229" stroke-width="2"/>
+            <ellipse cx="22" cy="-22" rx="7" ry="13" transform="rotate(45 22 -22)" fill="#F5BC38" stroke="#8C6229" stroke-width="2"/>
+            <ellipse cx="-22" cy="22" rx="7" ry="13" transform="rotate(45 -22 22)" fill="#F5BC38" stroke="#8C6229" stroke-width="2"/>
+            <ellipse cx="22" cy="22" rx="7" ry="13" transform="rotate(-45 22 22)" fill="#F5BC38" stroke="#8C6229" stroke-width="2"/>
+            <circle cx="0" cy="0" r="20" fill="#785032" stroke="#52341F" stroke-width="2.4"/>
+          </g>
+        </svg>`
+      },
+      F9: {
+        id: "F9", name: "蓝雪花", en: "PLUMBAGO",
+        meaning: "温柔恬静、冷淡外表下最长情的陪伴",
+        feeling: "像夏天午后吹过阳台的淡蓝色微风，不争不抢，却总在回头时给你安心。",
+        quote: "「风很轻，云很淡，有你在的日常就很温柔。」",
+        profile: { p: 2.5, c: 6.5, v: 4.0, m: 2.5, s: 7.0, r: 6.0 },
+        svg: `<svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M90 165 C90 132 88 106 90 78" stroke="#5F7A61" stroke-width="3" stroke-linecap="round"/>
+          <path d="M90 120 C76 105 64 92 58 78" stroke="#5F7A61" stroke-width="2.3" stroke-linecap="round"/>
+          <path d="M90 112 C104 98 116 86 122 72" stroke="#5F7A61" stroke-width="2.3" stroke-linecap="round"/>
+          <path d="M89 140 C73 136 63 128 60 120 C70 119 80 126 89 140 Z" fill="#DCE8DB" stroke="#5F7A61" stroke-width="2"/>
+          <g transform="translate(90,56)">
+            <circle cx="0" cy="-12" r="9" fill="#B7D7F2" stroke="#5A83A8" stroke-width="1.8"/>
+            <circle cx="11" cy="-3" r="9" fill="#C7E2F7" stroke="#5A83A8" stroke-width="1.8"/>
+            <circle cx="7" cy="10" r="9" fill="#B7D7F2" stroke="#5A83A8" stroke-width="1.8"/>
+            <circle cx="-7" cy="10" r="9" fill="#C7E2F7" stroke="#5A83A8" stroke-width="1.8"/>
+            <circle cx="-11" cy="-3" r="9" fill="#B7D7F2" stroke="#5A83A8" stroke-width="1.8"/>
+            <circle cx="0" cy="0" r="4" fill="#FFFFFF" stroke="#5A83A8" stroke-width="1.5"/>
+          </g>
+          <g transform="translate(56,74) scale(0.75)">
+            <circle cx="0" cy="-11" r="8" fill="#C7E2F7" stroke="#5A83A8" stroke-width="2"/>
+            <circle cx="10" cy="-2" r="8" fill="#B7D7F2" stroke="#5A83A8" stroke-width="2"/>
+            <circle cx="6" cy="9" r="8" fill="#C7E2F7" stroke="#5A83A8" stroke-width="2"/>
+            <circle cx="-6" cy="9" r="8" fill="#B7D7F2" stroke="#5A83A8" stroke-width="2"/>
+            <circle cx="-10" cy="-2" r="8" fill="#C7E2F7" stroke="#5A83A8" stroke-width="2"/>
+            <circle cx="0" cy="0" r="3.5" fill="#FFFFFF"/>
+          </g>
+          <g transform="translate(122,70) scale(0.75)">
+            <circle cx="0" cy="-11" r="8" fill="#B7D7F2" stroke="#5A83A8" stroke-width="2"/>
+            <circle cx="10" cy="-2" r="8" fill="#C7E2F7" stroke="#5A83A8" stroke-width="2"/>
+            <circle cx="6" cy="9" r="8" fill="#B7D7F2" stroke="#5A83A8" stroke-width="2"/>
+            <circle cx="-6" cy="9" r="8" fill="#C7E2F7" stroke="#5A83A8" stroke-width="2"/>
+            <circle cx="-10" cy="-2" r="8" fill="#B7D7F2" stroke="#5A83A8" stroke-width="2"/>
+            <circle cx="0" cy="0" r="3.5" fill="#FFFFFF"/>
+          </g>
+        </svg>`
+      },
+      F10: {
+        id: "F10", name: "铃兰", en: "LILY OF THE VALLEY",
+        meaning: "幸福归来、纯洁无瑕与小心翼翼的珍视",
+        feeling: "像森林清晨挂着露珠的小白铃铛，安静精致，让人想轻轻捧在手心。",
+        quote: "「愿所有美好的事物，都像铃兰一样悄悄向你走来。」",
+        profile: { p: 3.5, c: 6.0, v: 5.0, m: 4.5, s: 8.0, r: 7.5 },
+        svg: `<svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M84 164 C78 128 78 86 95 54 C104 38 118 38 124 44" stroke="#5F7A61" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M85 162 C62 142 54 106 64 78 C73 102 79 130 85 156 Z" fill="#D5E4D3" stroke="#5F7A61" stroke-width="2.3" stroke-linejoin="round"/>
+          <path d="M86 162 C104 146 112 120 107 96 C99 116 93 138 86 156 Z" fill="#C5D9C4" stroke="#5F7A61" stroke-width="2.3" stroke-linejoin="round"/>
+          <path d="M116 44 C112 52 108 58 116 62 C124 62 122 52 116 44 Z" fill="#FFFFFF" stroke="#5F7A61" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M101 60 C95 69 91 77 101 81 C111 81 108 69 101 60 Z" fill="#FFFFFF" stroke="#5F7A61" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M89 80 C82 90 79 98 89 102 C99 102 96 90 89 80 Z" fill="#FFFFFF" stroke="#5F7A61" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M84 103 C77 112 75 120 84 123 C93 123 91 112 84 103 Z" fill="#FFFFFF" stroke="#5F7A61" stroke-width="2" stroke-linejoin="round"/>
+        </svg>`
+      },
+      F11: {
+        id: "F11", name: "白玫瑰配尤加利", en: "WHITE ROSE & EUCALYPTUS",
+        meaning: "纯洁敬意、知性克制与恰到好处的喜欢",
+        feeling: "像极简画廊里的一束白光，干净通透，自带疏离又温柔的书卷气。",
+        quote: "「喜欢你这件事，安静、干净，却也十分坚定。」",
+        profile: { p: 3.5, c: 8.0, v: 5.5, m: 3.5, s: 3.5, r: 4.5 },
+        svg: `<svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M92 106 C92 128 90 148 90 165" stroke="#5F7A61" stroke-width="3" stroke-linecap="round"/>
+          <path d="M90 142 C72 128 58 106 52 84" stroke="#6E8C75" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="56" cy="96" r="8" fill="#CFE0D3" stroke="#5F7A61" stroke-width="1.8"/>
+          <circle cx="67" cy="113" r="8.5" fill="#DCE8DE" stroke="#5F7A61" stroke-width="1.8"/>
+          <circle cx="51" cy="79" r="7" fill="#DCE8DE" stroke="#5F7A61" stroke-width="1.8"/>
+          <circle cx="118" cy="122" r="8" fill="#CFE0D3" stroke="#5F7A61" stroke-width="1.8"/>
+          <path d="M90 146 C104 138 112 130 118 122" stroke="#6E8C75" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M62 70 C58 53 72 42 84 47 C90 38 104 38 110 47 C122 42 134 54 128 71 C128 91 112 103 92 103 C72 103 60 90 62 70 Z" fill="#FFFFFF" stroke="#7A736B" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M75 66 C76 54 88 48 96 52 C104 56 105 70 96 76 C88 80 79 75 82 66 C85 60 92 61 92 66" stroke="#A69F95" stroke-width="2" stroke-linecap="round"/>
+        </svg>`
+      },
+      F12: {
+        id: "F12", name: "浅紫风信子", en: "LAVENDER HYACINTH",
+        meaning: "重燃的心动、恬静思念与倾慕",
+        feeling: "花穗饱满却不张扬，带着一点微凉的雨后香气，越靠近越觉得沉醉。",
+        quote: "「每次想起你，心里都像春风吹过开满风信子的山坡。」",
+        profile: { p: 5.0, c: 6.5, v: 4.5, m: 6.5, s: 5.0, r: 5.0 },
+        svg: `<svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M90 165 L90 112" stroke="#5F7A61" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M89 162 C71 146 66 118 72 98 C78 116 83 136 89 156 Z" fill="#D4E2D3" stroke="#5F7A61" stroke-width="2.2"/>
+          <path d="M91 162 C109 146 114 118 108 98 C102 116 97 136 91 156 Z" fill="#C4D8C3" stroke="#5F7A61" stroke-width="2.2"/>
+          <circle cx="90" cy="42" r="10" fill="#B8A9D9" stroke="#6B5B95" stroke-width="1.8"/>
+          <circle cx="78" cy="54" r="10" fill="#CABCE6" stroke="#6B5B95" stroke-width="1.8"/>
+          <circle cx="102" cy="54" r="10" fill="#CABCE6" stroke="#6B5B95" stroke-width="1.8"/>
+          <circle cx="74" cy="70" r="11" fill="#B8A9D9" stroke="#6B5B95" stroke-width="1.8"/>
+          <circle cx="90" cy="66" r="11" fill="#DCD2F2" stroke="#6B5B95" stroke-width="1.8"/>
+          <circle cx="106" cy="70" r="11" fill="#B8A9D9" stroke="#6B5B95" stroke-width="1.8"/>
+          <circle cx="77" cy="87" r="11" fill="#CABCE6" stroke="#6B5B95" stroke-width="1.8"/>
+          <circle cx="90" cy="84" r="11" fill="#B8A9D9" stroke="#6B5B95" stroke-width="1.8"/>
+          <circle cx="103" cy="87" r="11" fill="#CABCE6" stroke="#6B5B95" stroke-width="1.8"/>
+          <circle cx="90" cy="100" r="10" fill="#DCD2F2" stroke="#6B5B95" stroke-width="1.8"/>
+        </svg>`
+      },
+      F13: {
+        id: "F13", name: "白色桔梗", en: "WHITE LISIANTHUS",
+        meaning: "真诚不变的爱、温柔而坚定的心意",
+        feeling: "花瓣像折纸般轻柔舒展，没有刺也没有锋芒，却有着最打动人的诚恳。",
+        quote: "「没有华丽的辞藻，只想把最真诚的心意交给你。」",
+        profile: { p: 5.5, c: 4.5, v: 3.0, m: 2.0, s: 6.5, r: 3.5 },
+        svg: `<svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M90 105 L90 165" stroke="#5F7A61" stroke-width="3" stroke-linecap="round"/>
+          <path d="M90 138 C74 134 65 125 63 118 C73 117 82 124 90 138 Z" fill="#DDE8DB" stroke="#5F7A61" stroke-width="2.1"/>
+          <path d="M90 148 C105 144 114 135 116 128 C106 127 98 134 90 148 Z" fill="#CCE0CA" stroke="#5F7A61" stroke-width="2.1"/>
+          <path d="M62 66 C56 48 73 36 90 44 C107 36 124 48 118 66 C125 84 109 102 90 102 C71 102 55 84 62 66 Z" fill="#FFFDF9" stroke="#6F7A69" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M74 68 C74 56 84 50 90 50 C96 50 106 56 106 68 C106 79 98 86 90 86 C82 86 74 79 74 68 Z" fill="#F4F1EA" stroke="#6F7A69" stroke-width="2"/>
+          <circle cx="90" cy="68" r="5" fill="#DCE4B8" stroke="#5F7A61" stroke-width="1.6"/>
+        </svg>`
+      },
+      F14: {
+        id: "F14", name: "奶白蝴蝶兰", en: "PHALAENOPSIS ORCHID",
+        meaning: "优雅灵动、幸福正振翅向你飞来",
+        feeling: "像停驻在枝头的白色蝴蝶，轻盈、舒展、举手投足都是不动声色的贵气。",
+        quote: "「愿所有幸福与好消息，都像蝴蝶一样轻盈地落向你。」",
+        profile: { p: 4.0, c: 6.0, v: 3.0, m: 5.0, s: 6.0, r: 7.0 },
+        svg: `<svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M90 165 C90 135 90 108 90 82" stroke="#5F7A61" stroke-width="3" stroke-linecap="round"/>
+          <path d="M74 62 C64 38 88 32 90 54 C92 32 116 38 106 62" fill="#FFFDF9" stroke="#8C7379" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M84 66 C56 54 44 74 58 90 C69 101 82 88 86 76" fill="#F9E8EB" stroke="#8C7379" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M96 66 C124 54 136 74 122 90 C111 101 98 88 94 76" fill="#F9E8EB" stroke="#8C7379" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M84 74 C76 92 84 102 90 96 C96 102 104 92 96 74 Z" fill="#E39CA8" stroke="#8C7379" stroke-width="1.8"/>
+          <circle cx="90" cy="68" r="4.5" fill="#F2C864"/>
+        </svg>`
+      },
+      F15: {
+        id: "F15", name: "粉荔枝玫瑰", en: "PINK LYCHEE ROSE",
+        meaning: "藏不住的少女心事与甜到心尖的偏宠",
+        feeling: "像剥开一颗冰镇粉荔枝，清甜扑鼻，是毫无防备的温柔与娇憨可爱。",
+        quote: "「把全糖的偏爱和软乎乎的心意，一起打包送给你。」",
+        profile: { p: 7.5, c: 1.5, v: 2.0, m: 2.5, s: 9.0, r: 3.5 },
+        svg: `<svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M90 106 L90 165" stroke="#5F7A61" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M89 135 C72 130 62 120 60 111 C71 110 81 119 89 135 Z" fill="#DDE8DB" stroke="#5F7A61" stroke-width="2.2"/>
+          <path d="M90 146 C106 141 116 131 119 122 C108 121 98 130 90 146 Z" fill="#CCE0CA" stroke="#5F7A61" stroke-width="2.2"/>
+          <path d="M56 72 C50 54 66 40 82 46 C90 36 106 38 112 49 C128 47 135 63 126 78 C126 96 108 106 90 106 C71 106 54 94 56 72 Z" fill="#FADCE2" stroke="#B5687A" stroke-width="2.4"/>
+          <path d="M68 68 C68 54 80 46 90 48 C101 46 112 54 112 68 C112 82 102 90 90 90 C78 90 68 82 68 68 Z" fill="#F2B4C2" stroke="#B5687A" stroke-width="2.2"/>
+          <path d="M79 65 C81 56 93 55 98 62 C101 68 95 75 89 75 C84 75 82 69 86 65" stroke="#FFF8FA" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>`
+      },
+      F16: {
+        id: "F16", name: "蓝星花", en: "TWEEDIA BLUE STAR",
+        meaning: "相信爱与幸福、干净透亮的纯真",
+        feeling: "像晴天里一颗颗落入草丛的小蓝星，清爽纯粹，让人一眼就能记住的特别。",
+        quote: "「在所有平凡的日子里，你都是我眼里最亮的那颗蓝星。」",
+        profile: { p: 3.5, c: 8.0, v: 2.0, m: 3.0, s: 5.5, r: 8.0 },
+        svg: `<svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M90 165 L90 90" stroke="#5F7A61" stroke-width="3" stroke-linecap="round"/>
+          <path d="M90 128 L66 98" stroke="#5F7A61" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M90 120 L116 94" stroke="#5F7A61" stroke-width="2.2" stroke-linecap="round"/>
+          <g transform="translate(90,64)">
+            <path d="M0 -28 L7 -8 L27 -9 L11 4 L17 24 L0 12 L-17 24 L-11 4 L-27 -9 L-7 -8 Z" fill="#9ED3F5" stroke="#4D82A8" stroke-width="2.2" stroke-linejoin="round"/>
+            <circle cx="0" cy="0" r="5" fill="#FFFFFF" stroke="#4D82A8" stroke-width="1.6"/>
+          </g>
+          <g transform="translate(60,88) scale(0.65)">
+            <path d="M0 -28 L7 -8 L27 -9 L11 4 L17 24 L0 12 L-17 24 L-11 4 L-27 -9 L-7 -8 Z" fill="#B5DDF7" stroke="#4D82A8" stroke-width="2.4" stroke-linejoin="round"/>
+            <circle cx="0" cy="0" r="5" fill="#FFFFFF"/>
+          </g>
+          <g transform="translate(120,86) scale(0.65)">
+            <path d="M0 -28 L7 -8 L27 -9 L11 4 L17 24 L0 12 L-17 24 L-11 4 L-27 -9 L-7 -8 Z" fill="#B5DDF7" stroke="#4D82A8" stroke-width="2.4" stroke-linejoin="round"/>
+            <circle cx="0" cy="0" r="5" fill="#FFFFFF"/>
+          </g>
+        </svg>`
+      },
+      F17: {
+        id: "F17", name: "黑巴克玫瑰", en: "BLACK BACCARA ROSE",
+        meaning: "温柔且极致的暗夜深情，只属于你的独占",
+        feeling: "丝绒般浓稠的暗酒红近乎黑色，像午夜电影里的致命吸引力，深沉又迷人。",
+        quote: "「所有的热烈都被我折进夜色里，只对你的眼睛敞开。」",
+        profile: { p: 8.5, c: 4.5, v: 7.0, m: 9.5, s: 1.0, r: 9.0 },
+        svg: `<svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M90 106 L90 165" stroke="#485B49" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M89 135 C72 130 62 120 60 111 C71 110 81 119 89 135 Z" fill="#C4D1C5" stroke="#485B49" stroke-width="2.2"/>
+          <path d="M90 146 C106 141 116 131 119 122 C108 121 98 130 90 146 Z" fill="#B2C4B4" stroke="#485B49" stroke-width="2.2"/>
+          <path d="M58 68 C53 50 69 38 84 44 C90 36 102 36 108 44 C122 39 132 54 124 72 C125 92 110 105 90 105 C70 105 55 92 58 68 Z" fill="#782832" stroke="#42141A" stroke-width="2.4"/>
+          <path d="M68 64 C69 49 81 42 90 42 C99 42 111 49 112 64 C112 79 102 89 90 89 C78 89 68 79 68 64 Z" fill="#571B23" stroke="#42141A" stroke-width="2.2"/>
+          <path d="M77 61 C80 51 94 49 100 57 C104 64 98 73 90 73 C83 73 80 66 85 61" stroke="#D99B9F" stroke-width="2" stroke-linecap="round"/>
+        </svg>`
+      },
+      F18: {
+        id: "F18", name: "复古酒红大丽花", en: "BURGUNDY DAHLIA",
+        meaning: "华丽大方、独当一面却依然为你心动",
+        feeling: "层层叠叠的几何花瓣自带气场，像穿着丝绒礼服的复古画报美人。",
+        quote: "「见过山海仍觉你最耀眼，你值得最盛大的赞美。」",
+        profile: { p: 7.5, c: 3.0, v: 8.0, m: 6.0, s: 2.5, r: 6.5 },
+        svg: `<svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M90 106 L90 165" stroke="#5F7A61" stroke-width="3.2" stroke-linecap="round"/>
+          <g transform="translate(90,72)">
+            <ellipse cx="0" cy="-31" rx="8" ry="14" fill="#9E424B" stroke="#5E2329" stroke-width="1.8"/>
+            <ellipse cx="0" cy="31" rx="8" ry="14" fill="#9E424B" stroke="#5E2329" stroke-width="1.8"/>
+            <ellipse cx="-31" cy="0" rx="14" ry="8" fill="#9E424B" stroke="#5E2329" stroke-width="1.8"/>
+            <ellipse cx="31" cy="0" rx="14" ry="8" fill="#9E424B" stroke="#5E2329" stroke-width="1.8"/>
+            <ellipse cx="-22" cy="-22" rx="8" ry="14" transform="rotate(-45 -22 -22)" fill="#B8565F" stroke="#5E2329" stroke-width="1.8"/>
+            <ellipse cx="22" cy="-22" rx="8" ry="14" transform="rotate(45 22 -22)" fill="#B8565F" stroke="#5E2329" stroke-width="1.8"/>
+            <ellipse cx="-22" cy="22" rx="8" ry="14" transform="rotate(45 -22 22)" fill="#B8565F" stroke="#5E2329" stroke-width="1.8"/>
+            <ellipse cx="22" cy="22" rx="8" ry="14" transform="rotate(-45 22 22)" fill="#B8565F" stroke="#5E2329" stroke-width="1.8"/>
+            <circle cx="0" cy="0" r="19" fill="#82323A" stroke="#5E2329" stroke-width="2"/>
+            <circle cx="0" cy="0" r="8" fill="#E3B26F" stroke="#5E2329" stroke-width="1.6"/>
+          </g>
+        </svg>`
+      },
+      F19: {
+        id: "F19", name: "鹅黄小苍兰", en: "CREAMY FREESIA",
+        meaning: "纯真无邪、像清晨微风一样的好心情",
+        feeling: "纤细枝条上排着小巧的鹅黄喇叭花，香气清甜，看一眼就像迎来了春天。",
+        quote: "「遇见你之后，连日常的微风都带着小苍兰的甜。」",
+        profile: { p: 4.0, c: 3.0, v: 2.5, m: 1.5, s: 7.5, r: 4.0 },
+        svg: `<svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M84 165 C82 128 84 96 104 68 C114 54 126 52 132 54" stroke="#5F7A61" stroke-width="3" stroke-linecap="round"/>
+          <path d="M84 162 C66 138 64 108 70 88 C75 110 78 134 84 156 Z" fill="#DDE8DB" stroke="#5F7A61" stroke-width="2.2"/>
+          <path d="M126 48 C122 36 134 32 138 42 C142 52 132 58 126 48 Z" fill="#FBE89B" stroke="#A88632" stroke-width="1.8"/>
+          <path d="M108 58 C100 44 114 36 122 48 C126 58 116 66 108 58 Z" fill="#FCEFA8" stroke="#A88632" stroke-width="2"/>
+          <path d="M94 74 C84 60 98 50 108 62 C112 74 102 82 94 74 Z" fill="#FBE89B" stroke="#A88632" stroke-width="2"/>
+          <path d="M84 92 C74 78 88 68 98 80 C102 92 92 100 84 92 Z" fill="#FCEFA8" stroke="#A88632" stroke-width="2"/>
+        </svg>`
+      },
+      F20: {
+        id: "F20", name: "绿白海芋", en: "GREEN CALLA",
+        meaning: "清醒独立、特立独行的建筑感美学",
+        feeling: "绿白相间的极简廓形，毫无多余枝叶，像美术馆里最耐看的一件现代雕塑。",
+        quote: "「你不必迎合任何人，你本身就是独一无二的风景。」",
+        profile: { p: 2.5, c: 8.5, v: 3.5, m: 5.0, s: 1.0, r: 9.5 },
+        svg: `<svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M90 102 L90 165" stroke="#4D6B50" stroke-width="3.6" stroke-linecap="round"/>
+          <path d="M90 105 C64 100 58 72 72 48 C78 36 86 28 92 26 C97 38 106 42 114 52 C122 65 117 92 100 101 C96 103 93 104 90 105 Z" fill="#EAF2E4" stroke="#4D6B50" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M74 68 C82 52 96 46 109 54" stroke="#8FB08E" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M90 80 L91 46" stroke="#C5D47D" stroke-width="5.5" stroke-linecap="round"/>
+        </svg>`
+      },
+      F21: {
+        id: "F21", name: "棉花配尤加利", en: "COTTON & EUCALYPTUS",
+        meaning: "温暖踏实、珍惜眼前人的细水长流",
+        feeling: "像冬天里刚晒过太阳的软棉被，没有惊心动魄的喧哗，却让人无比想靠岸。",
+        quote: "「外面风很大，但只要想到你，心里就软绵绵且很踏实。」",
+        profile: { p: 4.0, c: 3.5, v: 7.5, m: 1.5, s: 7.5, r: 5.5 },
+        svg: `<svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M90 165 L90 86" stroke="#785E4B" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M90 132 L66 108" stroke="#5F7A61" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="64" cy="108" r="8" fill="#DCE8DE" stroke="#5F7A61" stroke-width="1.8"/>
+          <circle cx="74" cy="122" r="7.5" fill="#CFE0D3" stroke="#5F7A61" stroke-width="1.8"/>
+          <path d="M90 124 L116 98" stroke="#785E4B" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="78" cy="70" r="14" fill="#FFFDF9" stroke="#9C8E82" stroke-width="2"/>
+          <circle cx="102" cy="70" r="14" fill="#FFFDF9" stroke="#9C8E82" stroke-width="2"/>
+          <circle cx="90" cy="56" r="15" fill="#FFFFFF" stroke="#9C8E82" stroke-width="2"/>
+          <circle cx="90" cy="76" r="13" fill="#FAF6F0" stroke="#9C8E82" stroke-width="2"/>
+          <circle cx="116" cy="94" r="11" fill="#FFFFFF" stroke="#9C8E82" stroke-width="1.9"/>
+          <path d="M74 86 L90 92 L106 86" stroke="#785E4B" stroke-width="2.6" stroke-linecap="round"/>
+        </svg>`
+      },
+      F22: {
+        id: "F22", name: "无尽夏绣球花", en: "ENDLESS SUMMER HYDRANGEA",
+        meaning: "希望、美满团圆与温柔的包容",
+        feeling: "几十朵蓝紫小花攒成一个丰盈的花球，像盛夏里最慷慨的一场温柔拥抱。",
+        quote: "「希望我们的故事，也能像无尽夏一样一直延续下去。」",
+        profile: { p: 5.5, c: 5.0, v: 3.5, m: 3.0, s: 8.0, r: 4.0 },
+        svg: `<svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M90 112 L90 165" stroke="#5F7A61" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M89 140 C70 134 58 122 56 112 C69 111 81 122 89 140 Z" fill="#D5E4D3" stroke="#5F7A61" stroke-width="2.3"/>
+          <path d="M91 144 C110 138 122 126 124 116 C111 115 99 126 91 144 Z" fill="#C4D8C3" stroke="#5F7A61" stroke-width="2.3"/>
+          <circle cx="90" cy="74" r="36" fill="#DCE6FA" stroke="#6B7EB8" stroke-width="2"/>
+          <circle cx="72" cy="60" r="11" fill="#C3D4F7" stroke="#6B7EB8" stroke-width="1.8"/>
+          <circle cx="106" cy="58" r="11" fill="#D3C4F5" stroke="#6B7EB8" stroke-width="1.8"/>
+          <circle cx="90" cy="48" r="11" fill="#E3ECFC" stroke="#6B7EB8" stroke-width="1.8"/>
+          <circle cx="66" cy="80" r="11" fill="#D3C4F5" stroke="#6B7EB8" stroke-width="1.8"/>
+          <circle cx="114" cy="80" r="11" fill="#C3D4F7" stroke="#6B7EB8" stroke-width="1.8"/>
+          <circle cx="90" cy="74" r="12" fill="#E3ECFC" stroke="#6B7EB8" stroke-width="1.8"/>
+          <circle cx="80" cy="94" r="10" fill="#C3D4F7" stroke="#6B7EB8" stroke-width="1.8"/>
+          <circle cx="102" cy="94" r="10" fill="#D3C4F5" stroke="#6B7EB8" stroke-width="1.8"/>
+        </svg>`
+      },
+      F23: {
+        id: "F23", name: "纯白山茶花", en: "WHITE CAMELLIA",
+        meaning: "克制而理想的爱恋、了不起的优雅",
+        feeling: "花瓣排列得像艺术品一样整齐温润，不张扬却自带老钱风的经典气质。",
+        quote: "「你是我心里最理想、也最不敢轻易惊动的优雅。」",
+        profile: { p: 4.5, c: 7.0, v: 6.5, m: 6.0, s: 4.0, r: 5.5 },
+        svg: `<svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M90 108 L90 165" stroke="#4D6B50" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M89 134 C72 128 62 118 60 110 C71 109 81 119 89 134 Z" fill="#C7D9C6" stroke="#4D6B50" stroke-width="2.2"/>
+          <path d="M90 145 C106 140 116 130 118 121 C107 120 97 130 90 145 Z" fill="#B5CCB4" stroke="#4D6B50" stroke-width="2.2"/>
+          <circle cx="90" cy="72" r="35" fill="#FFFFFF" stroke="#857E75" stroke-width="2.3"/>
+          <path d="M63 72 C63 54 76 44 90 44 C104 44 117 54 117 72 C117 88 104 98 90 98 C76 98 63 88 63 72 Z" fill="#FAF8F4" stroke="#857E75" stroke-width="2"/>
+          <circle cx="90" cy="72" r="16" fill="#F2EFE8" stroke="#857E75" stroke-width="1.8"/>
+          <circle cx="90" cy="72" r="6" fill="#E8C66D"/>
+        </svg>`
+      },
+      F24: {
+        id: "F24", name: "金黄腊梅", en: "WINTERSWEET",
+        meaning: "傲雪清香、温柔而有骨气的独立灵魂",
+        feeling: "深褐枝干上点缀着半透明的金黄小花，冷冽里带着一点孤高清香。",
+        quote: "「哪怕冬天再冷，你身上也有让我一眼沦陷的清香与骨气。」",
+        profile: { p: 3.5, c: 7.5, v: 9.0, m: 5.0, s: 2.0, r: 8.0 },
+        svg: `<svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M64 164 C76 128 84 96 116 48" stroke="#6E5242" stroke-width="3.6" stroke-linecap="round"/>
+          <path d="M84 114 C68 96 56 84 48 64" stroke="#6E5242" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M96 86 C112 82 126 78 136 68" stroke="#6E5242" stroke-width="2.4" stroke-linecap="round"/>
+          <g transform="translate(106,62)">
+            <circle cx="0" cy="-7" r="6" fill="#F5CC53" stroke="#9C7522" stroke-width="1.6"/>
+            <circle cx="7" cy="-2" r="6" fill="#F7D66E" stroke="#9C7522" stroke-width="1.6"/>
+            <circle cx="4" cy="6" r="6" fill="#F5CC53" stroke="#9C7522" stroke-width="1.6"/>
+            <circle cx="-4" cy="6" r="6" fill="#F7D66E" stroke="#9C7522" stroke-width="1.6"/>
+            <circle cx="-7" cy="-2" r="6" fill="#F5CC53" stroke="#9C7522" stroke-width="1.6"/>
+            <circle cx="0" cy="0" r="3" fill="#8C3B35"/>
+          </g>
+          <g transform="translate(56,82) scale(0.85)">
+            <circle cx="0" cy="-7" r="6" fill="#F7D66E" stroke="#9C7522" stroke-width="1.7"/>
+            <circle cx="7" cy="-2" r="6" fill="#F5CC53" stroke="#9C7522" stroke-width="1.7"/>
+            <circle cx="4" cy="6" r="6" fill="#F7D66E" stroke="#9C7522" stroke-width="1.7"/>
+            <circle cx="-4" cy="6" r="6" fill="#F5CC53" stroke="#9C7522" stroke-width="1.7"/>
+            <circle cx="-7" cy="-2" r="6" fill="#F7D66E" stroke="#9C7522" stroke-width="1.7"/>
+            <circle cx="0" cy="0" r="3" fill="#8C3B35"/>
+          </g>
+          <circle cx="128" cy="71" r="6" fill="#F5CC53" stroke="#9C7522" stroke-width="1.6"/>
+        </svg>`
+      },
+      F25: {
+        id: "F25", name: "浅粉波斯菊", en: "PINK COSMOS",
+        meaning: "自由浪漫、不被定义的轻盈少女感",
+        feeling: "花瓣轻薄得像夏天的裙摆，随风摇曳，带着一股无忧无虑的浪漫劲儿。",
+        quote: "「愿你永远像波斯菊一样自由轻盈，只做快乐的自己。」",
+        profile: { p: 5.0, c: 2.5, v: 3.0, m: 1.5, s: 8.0, r: 6.0 },
+        svg: `<svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M90 100 L90 165" stroke="#5F7A61" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M90 132 L68 120 M90 144 L112 132" stroke="#5F7A61" stroke-width="2" stroke-linecap="round"/>
+          <g transform="translate(90,68)">
+            <ellipse cx="0" cy="-26" rx="10" ry="16" fill="#F8C8D4" stroke="#B06B7E" stroke-width="1.8"/>
+            <ellipse cx="0" cy="26" rx="10" ry="16" fill="#F8C8D4" stroke="#B06B7E" stroke-width="1.8"/>
+            <ellipse cx="-26" cy="0" rx="16" ry="10" fill="#F8C8D4" stroke="#B06B7E" stroke-width="1.8"/>
+            <ellipse cx="26" cy="0" rx="16" ry="10" fill="#F8C8D4" stroke="#B06B7E" stroke-width="1.8"/>
+            <ellipse cx="-18" cy="-18" rx="10" ry="15" transform="rotate(-45 -18 -18)" fill="#FAD9E2" stroke="#B06B7E" stroke-width="1.8"/>
+            <ellipse cx="18" cy="-18" rx="10" ry="15" transform="rotate(45 18 -18)" fill="#FAD9E2" stroke="#B06B7E" stroke-width="1.8"/>
+            <ellipse cx="-18" cy="18" rx="10" ry="15" transform="rotate(45 -18 18)" fill="#FAD9E2" stroke="#B06B7E" stroke-width="1.8"/>
+            <ellipse cx="18" cy="18" rx="10" ry="15" transform="rotate(-45 18 18)" fill="#FAD9E2" stroke="#B06B7E" stroke-width="1.8"/>
+            <circle cx="0" cy="0" r="10" fill="#F4C752" stroke="#9C7A28" stroke-width="1.8"/>
+          </g>
+        </svg>`
+      },
+      F26: {
+        id: "F26", name: "粉白满天星", en: "BABY'S BREATH",
+        meaning: "甘当配角的长情与细碎温柔的守候",
+        feeling: "像落满枝头的细碎星光，看起来软萌无害，却把最深的喜欢藏在每一天里。",
+        quote: "「我愿做你世界里安静的满天星，陪你走过每一个四季。」",
+        profile: { p: 4.5, c: 4.0, v: 4.0, m: 2.0, s: 8.5, r: 2.5 },
+        svg: `<svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M90 165 L90 105 M90 128 L60 82 M90 120 L120 78 M76 104 L68 58 M104 100 L110 56" stroke="#5F7A61" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="60" cy="80" r="6" fill="#FFFFFF" stroke="#B58990" stroke-width="1.6"/>
+          <circle cx="68" cy="56" r="6.5" fill="#FCE8EC" stroke="#B58990" stroke-width="1.6"/>
+          <circle cx="90" cy="48" r="7" fill="#FFFFFF" stroke="#B58990" stroke-width="1.6"/>
+          <circle cx="110" cy="54" r="6.5" fill="#FCE8EC" stroke="#B58990" stroke-width="1.6"/>
+          <circle cx="122" cy="76" r="6" fill="#FFFFFF" stroke="#B58990" stroke-width="1.6"/>
+          <circle cx="80" cy="72" r="6.5" fill="#FCE8EC" stroke="#B58990" stroke-width="1.6"/>
+          <circle cx="102" cy="76" r="6.5" fill="#FFFFFF" stroke="#B58990" stroke-width="1.6"/>
+          <circle cx="90" cy="92" r="6" fill="#FCE8EC" stroke="#B58990" stroke-width="1.6"/>
+          <circle cx="52" cy="64" r="4.5" fill="#FFFFFF" stroke="#B58990" stroke-width="1.5"/>
+          <circle cx="128" cy="60" r="4.5" fill="#FCE8EC" stroke="#B58990" stroke-width="1.5"/>
+        </svg>`
+      },
+      F27: {
+        id: "F27", name: "粉黛乱子草", en: "PINK MUHLY GRASS",
+        meaning: "雾感梦幻、氛围感拉满的浪漫心动",
+        feeling: "像黄昏时分飘浮在空中的粉色云雾，轻柔朦胧，自带电影滤镜。",
+        quote: "「连晚风都因为你，染上了一层粉雾般的浪漫。」",
+        profile: { p: 4.5, c: 3.5, v: 6.0, m: 6.0, s: 8.5, r: 7.5 },
+        svg: `<svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M88 165 C84 126 78 90 66 56" stroke="#7A856F" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M90 165 C90 124 92 88 94 46" stroke="#7A856F" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M92 165 C98 128 106 94 118 60" stroke="#7A856F" stroke-width="2.4" stroke-linecap="round"/>
+          <ellipse cx="66" cy="66" rx="16" ry="26" transform="rotate(-14 66 66)" fill="#F4C7D2" opacity="0.85"/>
+          <ellipse cx="94" cy="58" rx="18" ry="30" fill="#EBB4C4" opacity="0.82"/>
+          <ellipse cx="116" cy="70" rx="16" ry="26" transform="rotate(14 116 70)" fill="#F4C7D2" opacity="0.85"/>
+          <path d="M62 48 Q72 60 68 82 M92 38 Q98 58 92 82 M114 52 Q112 68 116 86" stroke="#C47D92" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="3 4"/>
+        </svg>`
+      },
+      F28: {
+        id: "F28", name: "古典紫罗兰", en: "PURPLE STOCK",
+        meaning: "永恒的美、质朴深情与微醺浪漫",
+        feeling: "直立修长的紫色花序带着古典油画感，稳重深情，让人觉得可靠又着迷。",
+        quote: "「时间会改变很多事，但我想给你一份永恒不变的偏爱。」",
+        profile: { p: 6.0, c: 4.5, v: 6.5, m: 7.0, s: 4.5, r: 5.0 },
+        svg: `<svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M90 165 L90 105" stroke="#5F7A61" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M89 148 C72 140 62 126 60 112 C72 114 82 126 89 144 Z" fill="#D5E3D3" stroke="#5F7A61" stroke-width="2.2"/>
+          <circle cx="90" cy="40" r="8" fill="#A784C4" stroke="#63467D" stroke-width="1.8"/>
+          <circle cx="80" cy="54" r="9.5" fill="#BFA3D6" stroke="#63467D" stroke-width="1.8"/>
+          <circle cx="100" cy="54" r="9.5" fill="#BFA3D6" stroke="#63467D" stroke-width="1.8"/>
+          <circle cx="78" cy="71" r="10" fill="#A784C4" stroke="#63467D" stroke-width="1.8"/>
+          <circle cx="91" cy="68" r="9.5" fill="#D2BEE3" stroke="#63467D" stroke-width="1.8"/>
+          <circle cx="102" cy="71" r="10" fill="#A784C4" stroke="#63467D" stroke-width="1.8"/>
+          <circle cx="82" cy="89" r="10" fill="#BFA3D6" stroke="#63467D" stroke-width="1.8"/>
+          <circle cx="98" cy="89" r="10" fill="#BFA3D6" stroke="#63467D" stroke-width="1.8"/>
+          <circle cx="90" cy="102" r="9" fill="#A784C4" stroke="#63467D" stroke-width="1.8"/>
+        </svg>`
+      },
+      F29: {
+        id: "F29", name: "珊瑚粉红掌", en: "CORAL ANTHURIUM",
+        meaning: "炽热摩登、极具设计感的大胆偏爱",
+        feeling: "心形蜡质花苞质感高级又前卫，像设计展上让人一眼惊艳的摩登主角。",
+        quote: "「你不用像任何人，你的独特本身就足够迷人。」",
+        profile: { p: 8.0, c: 5.0, v: 2.5, m: 4.5, s: 2.0, r: 8.5 },
+        svg: `<svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M90 106 L90 165" stroke="#4D6B50" stroke-width="3.4" stroke-linecap="round"/>
+          <path d="M90 108 C56 106 46 72 62 50 C73 36 86 42 90 50 C94 42 107 36 118 50 C134 72 124 106 90 108 Z" fill="#EC8C7E" stroke="#9C473C" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M90 76 L92 48" stroke="#F7DF8D" stroke-width="5.5" stroke-linecap="round"/>
+          <path d="M68 62 C64 72 68 86 78 94" stroke="#F9C1B8" stroke-width="2" stroke-linecap="round"/>
+        </svg>`
+      },
+      F30: {
+        id: "F30", name: "普罗旺斯薰衣草", en: "FRENCH LAVENDER",
+        meaning: "等待爱情、让人瞬间松弛的温柔治愈",
+        feeling: "像南法阳光晒过的紫色花穗，自带安神香气，和TA待在一起连时间都会变慢。",
+        quote: "「和你待在一起的时候，连发呆都变成了一件很幸福的事。」",
+        profile: { p: 3.0, c: 5.5, v: 7.0, m: 4.5, s: 6.0, r: 4.5 },
+        svg: `<svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M90 165 L76 74 M90 165 L90 64 M90 165 L104 74" stroke="#5F7A61" stroke-width="2.3" stroke-linecap="round"/>
+          <g fill="#9F84C4" stroke="#5F487D" stroke-width="1.5">
+            <ellipse cx="74" cy="56" rx="4.5" ry="6"/><ellipse cx="76" cy="68" rx="4.5" ry="6"/><ellipse cx="78" cy="80" rx="4.5" ry="6"/>
+            <ellipse cx="90" cy="46" rx="5" ry="6.5"/><ellipse cx="90" cy="58" rx="5" ry="6.5"/><ellipse cx="90" cy="70" rx="5" ry="6.5"/><ellipse cx="90" cy="82" rx="5" ry="6.5"/>
+            <ellipse cx="106" cy="56" rx="4.5" ry="6"/><ellipse cx="104" cy="68" rx="4.5" ry="6"/><ellipse cx="102" cy="80" rx="4.5" ry="6"/>
+          </g>
+          <path d="M78 134 Q90 139 102 134" stroke="#A65D57" stroke-width="2.6" stroke-linecap="round"/>
+        </svg>`
+      }
+    };
+
+    // 22道气质与意象投射题（每题选项映射到6维气质向量：p热烈, c清冷, v复古, m神秘, s软糯, r小众）
+    const QUESTIONS = [
+      {
+        q: "如果把你要送花的这个人比作一天中的某束光，你脑海里最先亮起的是？",
+        options: [
+          { label: "A", text: "晚霞漫天、浓烈灼眼的火烧云", dim: { p: 2, s: 1 } },
+          { label: "B", text: "清晨带着露水的微冷蓝色天光", dim: { c: 2, r: 1 } },
+          { label: "C", text: "晚上九点爵士酒吧里摇曳的紫红色霓虹", dim: { m: 2, p: 1 } },
+          { label: "D", text: "午后三点透过咖啡馆百叶窗的焦糖色斜阳", dim: { v: 2, m: 1 } },
+          { label: "E", text: "上午十点晴空万里、能量满格的灿烂日光", dim: { p: 1, s: 1, c: -1 } },
+          { label: "F", text: "阴天过后云层缝隙里透出来的奶白色柔光", dim: { s: 2, c: 1 } }
+        ]
+      },
+      {
+        q: "你平时看到TA笑起来的时候，心里最直接的感觉更接近哪句话？",
+        options: [
+          { label: "A", text: "“好明艳，人群里一眼只能看见TA”", dim: { p: 2, r: 1 } },
+          { label: "B", text: "“好干净，像喝了一口冰镇气泡水”", dim: { c: 2, s: 1 } },
+          { label: "C", text: "“好有味道，越看越让人着迷”", dim: { m: 2, v: 1 } },
+          { label: "D", text: "“好温柔，瞬间觉得世界都软下来了”", dim: { s: 2 } },
+          { label: "E", text: "“好治愈，所有不开心好像都被照亮了”", dim: { p: 1, s: 1, m: -1 } },
+          { label: "F", text: "“好高级，怎么笑都带着一股优雅劲儿”", dim: { c: 1, v: 1, r: 1 } }
+        ]
+      },
+      {
+        q: "如果你们一起走进一家隐秘的甜品店，你猜TA会点？",
+        options: [
+          { label: "A", text: "浓情红丝绒蛋糕或车厘子巧克力塔", dim: { p: 2 } },
+          { label: "B", text: "海盐蓝莓气泡慕斯或薄荷柠檬冻", dim: { c: 2, r: 1 } },
+          { label: "C", text: "树莓黑加仑特调配黑巧", dim: { m: 2, p: 1 } },
+          { label: "D", text: "提拉米苏、焦糖布丁或肉桂苹果派", dim: { v: 2 } },
+          { label: "E", text: "白桃乌龙千层或草莓奶油戚风", dim: { s: 2 } },
+          { label: "F", text: "芒果杨枝甘露或烤得香甜的鸡蛋仔", dim: { s: 1, p: 1, m: -1 } }
+        ]
+      },
+      {
+        q: "闭上眼睛回想TA平时穿衣服或发朋友圈的整体色调，最高频的是？",
+        options: [
+          { label: "A", text: "黑白红等经典强对比色，气场很足", dim: { p: 2, m: 1 } },
+          { label: "B", text: "蓝白、灰白、雾霾蓝等极简冷色调", dim: { c: 2, r: 1 } },
+          { label: "C", text: "深紫、墨绿、丝绒感等深邃色系", dim: { m: 2, v: 1 } },
+          { label: "D", text: "燕麦色、大地色、焦糖美拉德复古风", dim: { v: 2, r: 1 } },
+          { label: "E", text: "奶白、浅粉、香槟杏等温柔浅色系", dim: { s: 2 } },
+          { label: "F", text: "鹅黄、牛仔蓝或明亮的休闲活力色", dim: { s: 1, p: 1, v: -1 } }
+        ]
+      },
+      {
+        q: "你这次送花，心里藏着最想对TA传递的一句潜台词是？",
+        options: [
+          { label: "A", text: "“我真的很喜欢你，想热烈地偏爱你”", dim: { p: 2 } },
+          { label: "B", text: "“你很特别，是我世界里独一无二的心动”", dim: { r: 2, c: 1 } },
+          { label: "C", text: "“你对我来说有种神秘又致命的吸引力”", dim: { m: 2, p: 1 } },
+          { label: "D", text: "“你的气质太绝了，俗气的花根本配不上你”", dim: { r: 2, v: 1 } },
+          { label: "E", text: "“想把全世界的温柔和甜都打包送给你”", dim: { s: 2 } },
+          { label: "F", text: "“希望你每天都开开心心，永远有能量”", dim: { p: 1, s: 1, r: -1 } }
+        ]
+      },
+      {
+        q: "如果要给TA选一种专属香水尾调，你会挑？",
+        options: [
+          { label: "A", text: "浓烈馥郁的大马士革玫瑰香", dim: { p: 2 } },
+          { label: "B", text: "清冽干净的海盐鼠尾草与冷泉", dim: { c: 2, r: 1 } },
+          { label: "C", text: "带着微醺红酒感的晚香玉与广藿香", dim: { m: 2 } },
+          { label: "D", text: "沉稳的雪松、乌木与烘焙咖啡豆香", dim: { v: 2, c: 1 } },
+          { label: "E", text: "极简干净的皂香、白茶或铃兰", dim: { c: 1, s: 1 } },
+          { label: "F", text: "甜美的白桃、蜂蜜或柑橘果香", dim: { s: 2 } }
+        ]
+      },
+      {
+        q: "在别人眼里，TA给人的第一印象通常是？",
+        options: [
+          { label: "A", text: "热情大方、很有主见、自信闪耀", dim: { p: 2 } },
+          { label: "B", text: "清冷文艺、有点距离感但内心柔软", dim: { c: 2, s: 1 } },
+          { label: "C", text: "优雅神秘、捉摸不透却自带浪漫", dim: { m: 2, r: 1 } },
+          { label: "D", text: "酷飒高级、审美在线、不随波逐流", dim: { r: 2, v: 1 } },
+          { label: "E", text: "温柔软糯、善解人意、让人想保护", dim: { s: 2 } },
+          { label: "F", text: "阳光开朗、幽默风趣、像个小太阳", dim: { p: 1, s: 1, m: -1 } }
+        ]
+      },
+      {
+        q: "如果TA是一部电影里的主角，你觉得这部电影的基调是？",
+        options: [
+          { label: "A", text: "轰轰烈烈、爱恨分明的爱情大片", dim: { p: 2 } },
+          { label: "B", text: "画面冷冽绝美、留白很多的小众文艺片", dim: { c: 2, r: 1 } },
+          { label: "C", text: "暧昧拉扯、充满眼神戏的王家卫风电影", dim: { m: 2, v: 1 } },
+          { label: "D", text: "复古胶片感十足的法式浪漫喜剧", dim: { v: 2, s: 1 } },
+          { label: "E", text: "色彩柔和治愈的日系纯爱片", dim: { s: 2 } },
+          { label: "F", text: "全程哈哈大笑、温暖励志的青春喜剧", dim: { p: 1, s: 1, c: -1 } }
+        ]
+      },
+      {
+        q: "假如今天你们约在一家店见面，你觉得TA最适合坐在哪里？",
+        options: [
+          { label: "A", text: "烛光摇曳的西餐厅正中央靠窗位", dim: { p: 2 } },
+          { label: "B", text: "美术馆门口或海边极简白墙咖啡馆", dim: { c: 2, r: 1 } },
+          { label: "C", text: "灯光昏暗、放着黑胶的爵士清吧角落", dim: { m: 2, v: 1 } },
+          { label: "D", text: "摆满旧书和复古皮沙发的独立买手店", dim: { v: 2, r: 1 } },
+          { label: "E", text: "阳光晒满花架的法式甜品露台", dim: { s: 2 } },
+          { label: "F", text: "户外的草坪长椅或热闹的阳光集市", dim: { p: 1, s: 1, m: -1 } }
+        ]
+      },
+      {
+        q: "仔细想一想TA的五官或眉眼气质，更贴近哪种线条？",
+        options: [
+          { label: "A", text: "浓颜明媚、线条饱满大气", dim: { p: 2 } },
+          { label: "B", text: "清秀冷感、眉眼干净利落", dim: { c: 2 } },
+          { label: "C", text: "眼尾微挑、自带微醺风情", dim: { m: 2 } },
+          { label: "D", text: "骨相高级、带着一点疏离的清冷感", dim: { c: 1, r: 2 } },
+          { label: "E", text: "柔和圆润、笑起来弯弯的很有亲和力", dim: { s: 2 } },
+          { label: "F", text: "舒展明朗、很有生命力和朝气", dim: { p: 1, s: 1, v: -1 } }
+        ]
+      },
+      {
+        q: "TA收到这束花之后，你猜TA最可能发什么文案配图？",
+        options: [
+          { label: "A", text: "“被偏爱的小朋友 / 谢谢某人 ❤️”", dim: { p: 2, s: 1 } },
+          { label: "B", text: "“蓝色心动 / 收集一点清醒的浪漫”", dim: { c: 2, r: 1 } },
+          { label: "C", text: "“今晚的夜色与花都很上头”", dim: { m: 2 } },
+          { label: "D", text: "不配文字，只发一张高级感拉满的胶片图", dim: { v: 2, r: 1 } },
+          { label: "E", text: "“今日份温柔已送达 🌸”", dim: { s: 2 } },
+          { label: "F", text: "“今天也是元气满满的一天！☀️”", dim: { p: 1, s: 1, c: -1 } }
+        ]
+      },
+      {
+        q: "你们目前的关系距离更接近哪种状态？",
+        options: [
+          { label: "A", text: "热恋期、准备告白或重要纪念日", dim: { p: 2 } },
+          { label: "B", text: "暧昧拉扯或刚认识不久，想给对方独特好感", dim: { c: 1, m: 1, r: 1 } },
+          { label: "C", text: "稳定恋爱中，想给平时高冷/审美高的TA惊喜", dim: { v: 1, r: 2 } },
+          { label: "D", text: "对方最近有点累，想温柔哄哄TA", dim: { s: 2 } },
+          { label: "E", text: "关系很好的朋友、闺蜜或想鼓励对方", dim: { s: 1, p: 1, m: -1 } },
+          { label: "F", text: "已经很熟但依然想制造心跳微醺感", dim: { m: 2, p: 1 } }
+        ]
+      },
+      {
+        q: "如果挑一张纸来包装这束花，你潜意识第一眼会摸哪一张？",
+        options: [
+          { label: "A", text: "经典哑光黑或酒红色丝绒纸", dim: { p: 2, m: 1 } },
+          { label: "B", text: "雾面磨砂透明纸配浅蓝细丝带", dim: { c: 2, r: 1 } },
+          { label: "C", text: "烟熏灰或暗纹深紫色法式手揉纸", dim: { m: 2, v: 1 } },
+          { label: "D", text: "复古英文报纸配焦糖咖色欧雅纸", dim: { v: 2, r: 1 } },
+          { label: "E", text: "极简纯白牛油纸配一根细麻绳", dim: { c: 2, s: -1 } },
+          { label: "F", text: "奶油白雪梨纸配温柔丝带", dim: { s: 2 } }
+        ]
+      },
+      {
+        q: "在这束花旁边如果只能配一句话手写贺卡，你更喜欢哪种文风？",
+        options: [
+          { label: "A", text: "直白炙热：“我爱你，比昨天多一点，比明天少一点”", dim: { p: 2 } },
+          { label: "B", text: "文艺星辰：“星辰大海太远，送你一片属于你的蓝”", dim: { c: 2, r: 1 } },
+          { label: "C", text: "暧昧含蓄：“有些心动藏不住，只好借花替我说”", dim: { m: 2 } },
+          { label: "D", text: "克制高级：“不落俗套的偏爱，只给独一无二的你”", dim: { v: 2, r: 1 } },
+          { label: "E", text: "软萌哄人：“希望你每天都像刚开的花一样开心”", dim: { s: 2 } },
+          { label: "F", text: "浪漫诗意：“祝你拥有像落日一样盛大灿烂的欢喜”", dim: { p: 1, s: 1, v: 1 } }
+        ]
+      },
+      {
+        q: "你平时最怕送花时出现哪种“尴尬”？",
+        options: [
+          { label: "A", text: "太素太淡，看起来像随便买来凑数的", dim: { p: 2 } },
+          { label: "B", text: "太俗气满大街都是，完全体现不出TA的特别", dim: { r: 2, c: 1 } },
+          { label: "C", text: "配色太土太亮，破坏了整体的高级格调", dim: { m: 1, v: 2 } },
+          { label: "D", text: "太硬邦邦、缺乏柔软可爱的少女心", dim: { s: 2 } },
+          { label: "E", text: "太沉重太严肃，让朋友之间觉得有负担", dim: { s: 1, m: -1 } },
+          { label: "F", text: "造型太呆板，缺少一点灵动随性的线条感", dim: { c: 1, r: 1 } }
+        ]
+      },
+      {
+        q: "如果用一种乐器的声音形容TA在你心里的感觉，你选？",
+        options: [
+          { label: "A", text: "热烈昂扬的小提琴独奏", dim: { p: 2 } },
+          { label: "B", text: "空灵清澈的钢琴高音区或风铃", dim: { c: 2 } },
+          { label: "C", text: "慵懒性感的萨克斯风", dim: { m: 2 } },
+          { label: "D", text: "醇厚低沉的大提琴", dim: { v: 2, c: 1 } },
+          { label: "E", text: "轻快甜美的八音盒或尤克里里", dim: { s: 2 } },
+          { label: "F", text: "温柔流淌的古典吉他", dim: { v: 1, s: 1 } }
+        ]
+      },
+      {
+        q: "想象TA把这束花抱在怀里带回家后，最适合放在哪个位置？",
+        options: [
+          { label: "A", text: "客厅最显眼的正中央大花瓶里", dim: { p: 2 } },
+          { label: "B", text: "极简书桌或飘窗边的玻璃瓶里", dim: { c: 2 } },
+          { label: "C", text: "床头柜旁，晚上开着小夜灯静静看", dim: { m: 2 } },
+          { label: "D", text: "倒挂风干做成装饰画摆在玄关或墙角", dim: { v: 2, r: 1 } },
+          { label: "E", text: "梳妆台旁边，每天化妆都能看见", dim: { s: 2 } },
+          { label: "F", text: "阳光直射的阳台小桌子上", dim: { p: 1, s: 1, m: -1 } }
+        ]
+      },
+      {
+        q: "如果这束花会说话，你希望它替你发出什么声音？",
+        options: [
+          { label: "A", text: "一句坚定有力的告白", dim: { p: 2 } },
+          { label: "B", text: "一声清脆的冰块碰杯声", dim: { c: 2, r: 1 } },
+          { label: "C", text: "一句贴在耳边的轻声呢喃", dim: { m: 2 } },
+          { label: "D", text: "黑胶唱片转动时的沙沙声", dim: { v: 2 } },
+          { label: "E", text: "清晨推开窗时风吹过树叶的沙沙声", dim: { c: 1, s: 1 } },
+          { label: "F", text: "拆开糖果纸时让人心情变好的响声", dim: { s: 2 } }
+        ]
+      },
+      {
+        q: "你觉得TA平时最吃哪一套情绪价值？",
+        options: [
+          { label: "A", text: "毫不掩饰的偏爱与高调的宣誓主权", dim: { p: 2 } },
+          { label: "B", text: "被懂了那些没说出口的小众爱好和孤僻", dim: { c: 1, r: 2 } },
+          { label: "C", text: "恰到好处的推拉感、眼神交流与仪式感", dim: { m: 2 } },
+          { label: "D", text: "认可TA的高级审美和独立精神", dim: { v: 1, c: 1, r: 1 } },
+          { label: "E", text: "把TA当成小朋友一样温柔地哄着宠着", dim: { s: 2 } },
+          { label: "F", text: "永远在背后无条件支持鼓励TA的正能量", dim: { p: 1, s: 1, m: -1 } }
+        ]
+      },
+      {
+        q: "假设花店只剩最后几种花色，排除法到最后你更倾心哪一派？",
+        options: [
+          { label: "A", text: "浓郁正红、酒红或珊瑚橘红", dim: { p: 2 } },
+          { label: "B", text: "冰川蓝、天蓝或极简纯白", dim: { c: 2 } },
+          { label: "C", text: "暗夜紫或复古焦糖咖", dim: { m: 1, v: 2 } },
+          { label: "D", text: "奶油粉香槟或明媚鹅黄", dim: { s: 2 } },
+          { label: "E", text: "只要花瓣层数多、看起来蓬松高级", dim: { s: 1, v: 1, r: 1 } },
+          { label: "F", text: "只要线条修长极简、越看越耐看", dim: { c: 2, r: 1 } }
+        ]
+      },
+      {
+        q: "如果十年后你们翻看今天的照片，你希望这束花在记忆里留下的标签是？",
+        options: [
+          { label: "A", text: "“那年他爱得热烈又坦荡”", dim: { p: 2 } },
+          { label: "B", text: "“那束像银河一样特别的蓝色”", dim: { c: 2, r: 1 } },
+          { label: "C", text: "“那个微醺又让人心动的夜晚”", dim: { m: 2 } },
+          { label: "D", text: "“他居然这么懂我的高级审美”", dim: { v: 2, r: 1 } },
+          { label: "E", text: "“被温柔和甜宠包围的瞬间”", dim: { s: 2 } },
+          { label: "F", text: "“有他在，永远像有太阳照着”", dim: { p: 1, s: 1, c: -1 } }
+        ]
+      },
+      {
+        q: "（直觉定调题）最后不要思考太久，第一眼你觉得最适合TA的画面是？",
+        options: [
+          { label: "A", text: "怀抱炽热浓烈、一眼心动的经典花束", dim: { p: 3 } },
+          { label: "B", text: "手捧清冷干净、如星辰冰川般的淡蓝或纯白", dim: { c: 3, r: 1 } },
+          { label: "C", text: "暮色微醺里带着神秘电影感的深色花枝", dim: { m: 3 } },
+          { label: "D", text: "复古焦糖或莫兰迪质感的不落俗套花礼", dim: { v: 3, r: 1 } },
+          { label: "E", text: "软糯蓬松、让人一眼心软的奶甜花球", dim: { s: 3 } },
+          { label: "F", text: "永远向阳明媚、自带治愈能量的小太阳花束", dim: { p: 2, s: 2, m: -1 } }
+        ]
+      }
+    ];
+
+    const DIMS = ["p", "c", "v", "m", "s", "r"];
+    let currentIdx = 0;
+    const answers = new Array(QUESTIONS.length).fill(null);
+    let lastResult = null;
+    let isTransitioning = false;
+
+    const screenCover = document.getElementById("screen-cover");
+    const screenQuiz = document.getElementById("screen-quiz");
+    const screenResult = document.getElementById("screen-result");
+    const progressText = document.getElementById("progress-text");
+    const progressFill = document.getElementById("progress-fill");
+    const questionNum = document.getElementById("question-num");
+    const questionText = document.getElementById("question-text");
+    const optionsList = document.getElementById("options-list");
+    const btnPrev = document.getElementById("btn-prev");
+    const toastEl = document.getElementById("toast");
+
+    document.getElementById("cover-emblem").innerHTML = `
+      <svg viewBox="0 0 120 120" width="110" height="110" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M60 96 L46 66 M60 96 L60 54 M60 96 L74 66" stroke="#5F7A61" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M46 76 C37 73 33 66 34 61 C40 61 45 66 46 76 Z" fill="#DCE8DB" stroke="#5F7A61" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M74 78 C83 75 87 68 86 63 C80 63 75 68 74 78 Z" fill="#DCE8DB" stroke="#5F7A61" stroke-width="1.8" stroke-linejoin="round"/>
+        <circle cx="60" cy="44" r="14" fill="#F2CFCB" stroke="#A65D57" stroke-width="2"/>
+        <path d="M55 43 C57 38 64 38 66 43 C67 47 62 50 58 47" stroke="#A65D57" stroke-width="1.8" stroke-linecap="round"/>
+        <circle cx="43" cy="56" r="9.5" fill="#FCECE6" stroke="#A65D57" stroke-width="1.8"/>
+        <circle cx="77" cy="56" r="9.5" fill="#D7EEFB" stroke="#5F7A61" stroke-width="1.8"/>
+        <path d="M50 86 Q60 92 70 86" stroke="#A65D57" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>`;
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => {
+        toastEl.classList.remove("show");
+      }, 2200);
+    }
+
+    function switchScreen(target) {
+      [screenCover, screenQuiz, screenResult].forEach((s) => s.classList.remove("active"));
+      target.classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderQuestion() {
+      const q = QUESTIONS[currentIdx];
+      const total = QUESTIONS.length;
+      const pct = Math.round(((currentIdx + 1) / total) * 100);
+
+      progressText.textContent = `${currentIdx + 1} / ${total}`;
+      progressFill.style.width = `${pct}%`;
+      questionNum.textContent = `QUESTION ${String(currentIdx + 1).padStart(2, "0")}`;
+      questionText.textContent = q.q;
+      btnPrev.style.visibility = currentIdx === 0 ? "hidden" : "visible";
+
+      optionsList.innerHTML = "";
+      q.options.forEach((opt, optIdx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn" + (answers[currentIdx] === optIdx ? " selected" : "");
+        btn.innerHTML = `
+          <span class="option-letter">${opt.label}</span>
+          <span>${opt.text}</span>
+        `;
+        btn.addEventListener("click", () => selectOption(optIdx, btn));
+        optionsList.appendChild(btn);
+      });
+    }
+
+    function selectOption(optIdx, btnEl) {
+      if (isTransitioning) return;
+      isTransitioning = true;
+      answers[currentIdx] = optIdx;
+
+      Array.from(optionsList.children).forEach((el) => el.classList.remove("selected"));
+      btnEl.classList.add("selected");
+
+      setTimeout(() => {
+        isTransitioning = false;
+        if (currentIdx < QUESTIONS.length - 1) {
+          currentIdx += 1;
+          renderQuestion();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        } else {
+          computeAndShowResult();
+        }
+      }, 190);
+    }
+
+    function computeAndShowResult() {
+      // 1. Compute user 6D scores and theoretical uniform-choice mean & variance
+      const userRaw = { p: 0, c: 0, v: 0, m: 0, s: 0, r: 0 };
+      const expMean = { p: 0, c: 0, v: 0, m: 0, s: 0, r: 0 };
+      const expVar = { p: 0, c: 0, v: 0, m: 0, s: 0, r: 0 };
+
+      QUESTIONS.forEach((q, qIdx) => {
+        const n = q.options.length;
+        DIMS.forEach((d) => {
+          const vals = q.options.map((o) => o.dim[d] || 0);
+          const mean = vals.reduce((a, b) => a + b, 0) / n;
+          const variance = vals.reduce((a, b) => a + (b - mean) * (b - mean), 0) / n;
+          expMean[d] += mean;
+          expVar[d] += variance;
+        });
+
+        const chosenIdx = answers[qIdx];
+        if (chosenIdx !== null && q.options[chosenIdx]) {
+          DIMS.forEach((d) => {
+            userRaw[d] += q.options[chosenIdx].dim[d] || 0;
+          });
+        }
+      });
+
+      // Z-score normalize user vector
+      const zVec = {};
+      let uNorm = 0;
+      DIMS.forEach((d) => {
+        const std = Math.sqrt(expVar[d]) || 1;
+        zVec[d] = (userRaw[d] - expMean[d]) / std;
+        uNorm += zVec[d] * zVec[d];
+      });
+      uNorm = Math.sqrt(uNorm) || 1;
+
+      // 2. Match against all 30 flowers via centered cosine similarity
+      const ranked = Object.values(FLOWERS)
+        .map((flower) => {
+          let dot = 0;
+          let fNorm = 0;
+          DIMS.forEach((d) => {
+            const fv = flower.profile[d] - 5.0;
+            dot += zVec[d] * fv;
+            fNorm += fv * fv;
+          });
+          const sim = dot / (uNorm * (Math.sqrt(fNorm) || 1));
+          return { flower, sim };
+        })
+        .sort((a, b) => b.sim - a.sim || a.flower.id.localeCompare(b.flower.id));
+
+      // Convert cosine similarity to natural match percentages (e.g., 93%, 81%, 74%)
+      const top = ranked[0];
+      const topPct = Math.min(98, Math.max(78, Math.round(74 + Math.max(0, top.sim) * 24)));
+      const calcRunnerPct = (item, prevPct) => {
+        const delta = Math.max(2, Math.round((top.sim - item.sim) * 42));
+        let pct = topPct - delta;
+        if (pct >= prevPct) pct = prevPct - 2;
+        return Math.max(52, pct);
+      };
+
+      const r1Pct = calcRunnerPct(ranked[1], topPct);
+      const r2Pct = calcRunnerPct(ranked[2], r1Pct);
+
+      const mainFlower = top.flower;
+      const r1Flower = ranked[1].flower;
+      const r2Flower = ranked[2].flower;
+
+      lastResult = {
+        main: { flower: mainFlower, pct: topPct },
+        runners: [
+          { flower: r1Flower, pct: r1Pct },
+          { flower: r2Flower, pct: r2Pct }
+        ]
+      };
+
+      document.getElementById("result-svg-wrap").innerHTML = mainFlower.svg;
+      document.getElementById("result-name").textContent = mainFlower.name;
+      document.getElementById("result-match").textContent = `灵魂匹配度 ${topPct}%`;
+      document.getElementById("result-meaning").textContent = `「${mainFlower.meaning}」`;
+      document.getElementById("result-feeling").textContent = mainFlower.feeling;
+      document.getElementById("result-quote").textContent = mainFlower.quote;
+      document.getElementById("result-runner-ups").innerHTML =
+        `备选：<strong>${r1Flower.name} ${r1Pct}%</strong> · <strong>${r2Flower.name} ${r2Pct}%</strong>`;
+
+      switchScreen(screenResult);
+    }
+
+    document.getElementById("btn-copy-quote").addEventListener("click", () => {
+      if (!lastResult) return;
+      const text = lastResult.main.flower.quote.replace(/^[「]|[」]$/g, "");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(
+          () => showToast("已复制贺卡短句"),
+          () => fallbackCopy(text)
+        );
+      } else {
+        fallbackCopy(text);
+      }
+    });
+
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("已复制贺卡短句");
+      } catch (e) {
+        showToast("请长按短句手动复制");
+      }
+      document.body.removeChild(ta);
+    }
+
+    let currentPosterUrl = "";
+    const posterModal = document.getElementById("poster-modal");
+    const posterImg = document.getElementById("poster-img");
+
+    function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
+      const chars = text.split("");
+      let line = "";
+      let curY = y;
+      for (let i = 0; i < chars.length; i++) {
+        const testLine = line + chars[i];
+        if (ctx.measureText(testLine).width > maxWidth && i > 0) {
+          ctx.fillText(line, x, curY);
+          line = chars[i];
+          curY += lineHeight;
+        } else {
+          line = testLine;
+        }
+      }
+      if (line) ctx.fillText(line, x, curY);
+      return curY + lineHeight;
+    }
+
+    document.getElementById("btn-poster").addEventListener("click", () => {
+      if (!lastResult) return;
+      const { main, runners } = lastResult;
+      const flower = main.flower;
+
+      const W = 750;
+      const H = 1080;
+      const canvas = document.createElement("canvas");
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext("2d");
+
+      ctx.fillStyle = "#FAF8F5";
+      ctx.fillRect(0, 0, W, H);
+
+      ctx.fillStyle = "#FFFDF9";
+      ctx.strokeStyle = "#E5DDD2";
+      ctx.lineWidth = 2;
+      roundRect(ctx, 36, 36, W - 72, H - 72, 28, true, true);
+
+      ctx.save();
+      ctx.setLineDash([8, 7]);
+      ctx.strokeStyle = "rgba(166, 93, 87, 0.28)";
+      ctx.lineWidth = 2;
+      roundRect(ctx, 52, 52, W - 104, H - 104, 20, false, true);
+      ctx.restore();
+
+      ctx.fillStyle = "#5F7A61";
+      ctx.font = "600 20px Georgia, 'Songti SC', serif";
+      ctx.textAlign = "center";
+      ctx.fillText("ATELIER FLORA · 今天送TA一束什么花", W / 2, 108);
+
+      ctx.fillStyle = "#F6EAE8";
+      ctx.strokeStyle = "#A65D57";
+      ctx.lineWidth = 1.8;
+      roundRect(ctx, W / 2 - 110, 132, 220, 40, 20, true, true);
+      ctx.fillStyle = "#A65D57";
+      ctx.font = "600 18px sans-serif";
+      ctx.fillText(`✦ 灵魂匹配度 ${main.pct}%`, W / 2, 158);
+
+      ctx.fillStyle = "#F7F4EE";
+      ctx.beginPath();
+      ctx.arc(W / 2, 325, 130, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = "rgba(95, 122, 97, 0.25)";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      const svgBlob = new Blob([flower.svg.trim()], { type: "image/svg+xml;charset=utf-8" });
+      const svgUrl = URL.createObjectURL(svgBlob);
+      const img = new Image();
+      img.onload = () => {
+        ctx.drawImage(img, W / 2 - 115, 210, 230, 230);
+        URL.revokeObjectURL(svgUrl);
+
+        ctx.fillStyle = "#342E2A";
+        ctx.font = "bold 40px 'Songti SC', Georgia, serif";
+        ctx.textAlign = "center";
+        ctx.fillText(flower.name, W / 2, 515);
+
+        ctx.fillStyle = "#786F68";
+        ctx.font = "500 16px sans-serif";
+        ctx.fillText(flower.en, W / 2, 548);
+
+        ctx.fillStyle = "#FAF8F5";
+        ctx.strokeStyle = "#E5DDD2";
+        ctx.lineWidth = 1.5;
+        roundRect(ctx, 80, 578, W - 160, 198, 18, true, true);
+
+        ctx.textAlign = "left";
+        ctx.fillStyle = "#5F7A61";
+        ctx.font = "bold 18px sans-serif";
+        ctx.fillText("花语与感觉", 110, 616);
+
+        ctx.fillStyle = "#A65D57";
+        ctx.font = "600 24px 'Songti SC', Georgia, serif";
+        ctx.fillText(`「${flower.meaning}」`, 104, 656);
+
+        ctx.fillStyle = "#342E2A";
+        ctx.font = "21px sans-serif";
+        wrapText(ctx, flower.feeling, 110, 698, W - 220, 32);
+
+        ctx.fillStyle = "#F3EFE7";
+        roundRect(ctx, 80, 800, W - 160, 118, 16, true, false);
+        ctx.fillStyle = "#A65D57";
+        ctx.fillRect(80, 800, 6, 118);
+
+        ctx.fillStyle = "#A65D57";
+        ctx.font = "bold 17px sans-serif";
+        ctx.fillText("贺卡手写短句", 108, 836);
+
+        ctx.fillStyle = "#342E2A";
+        ctx.font = "22px 'Songti SC', Georgia, serif";
+        wrapText(ctx, flower.quote, 102, 874, W - 204, 32);
+
+        ctx.textAlign = "center";
+        ctx.fillStyle = "#786F68";
+        ctx.font = "19px sans-serif";
+        ctx.fillText(
+          `备选花材：${runners[0].flower.name} ${runners[0].pct}%  ·  ${runners[1].flower.name} ${runners[1].pct}%`,
+          W / 2,
+          968
+        );
+
+        currentPosterUrl = canvas.toDataURL("image/png");
+        posterImg.src = currentPosterUrl;
+        posterModal.classList.add("open");
+      };
+      img.src = svgUrl;
+    });
+
+    function roundRect(ctx, x, y, w, h, r, fill, stroke) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+      if (fill) ctx.fill();
+      if (stroke) ctx.stroke();
+    }
+
+    document.getElementById("btn-download-poster").addEventListener("click", () => {
+      if (!currentPosterUrl || !lastResult) return;
+      const a = document.createElement("a");
+      a.href = currentPosterUrl;
+      a.download = `送TA一束${lastResult.main.flower.name}.png`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      showToast("明信片海报已保存");
+    });
+
+    document.getElementById("btn-close-modal").addEventListener("click", () => {
+      posterModal.classList.remove("open");
+    });
+
+    posterModal.addEventListener("click", (e) => {
+      if (e.target === posterModal) posterModal.classList.remove("open");
+    });
+
+    document.getElementById("btn-start").addEventListener("click", () => {
+      currentIdx = 0;
+      answers.fill(null);
+      renderQuestion();
+      switchScreen(screenQuiz);
+    });
+
+    btnPrev.addEventListener("click", () => {
+      if (currentIdx > 0) {
+        currentIdx -= 1;
+        renderQuestion();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    });
+
+    document.getElementById("btn-restart").addEventListener("click", () => {
+      currentIdx = 0;
+      answers.fill(null);
+      switchScreen(screenCover);
+    });
+  </script>
+</body>
+</html>
